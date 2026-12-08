@@ -1,0 +1,46 @@
+{
+  "name": "arvex-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ARVEX Trading Academy for Windows",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^36.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "app.arvex.desktop",
+    "productName": "ARVEX",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../mobile/www",
+        "to": "app-web",
+        "filter": ["**/*"]
+      }
+    ],
+    "artifactName": "ARVEX-${version}-${arch}.${ext}",
+    "win": {
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "ARVEX-Portable-${version}.${ext}"
+    }
+  }
+}
