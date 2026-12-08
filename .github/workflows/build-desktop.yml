@@ -13,6 +13,17 @@ on:
       - "mobile/**"
       - "desktop/**"
       - ".github/workflows/build-desktop.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "app/**"
+      - "*.js"
+      - "*.css"
+      - "*.png"
+      - "mobile/**"
+      - "desktop/**"
+      - ".github/workflows/build-desktop.yml"
 
 permissions:
   contents: read
