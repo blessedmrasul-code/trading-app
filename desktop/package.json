@@ -32,7 +32,6 @@
     "artifactName": "ARVEX-${version}-${arch}.${ext}",
     "win": {
       "target": ["nsis", "portable"],
-      "icon": "../icon-512.png"
     },
     "nsis": {
       "oneClick": false,
