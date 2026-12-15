@@ -90,7 +90,7 @@ document.addEventListener("click",e=>{
  if(action==="back"){academyState.active=null;academyState.feedback=null;schoolTab="missions";renderSchool();return;}
  if(action==="answer"){
   const m=ACADEMY_MISSIONS.find(x=>x.id===id),choice=Number(b.dataset.option);if(!m||!Number.isInteger(choice)||choice<0||choice>=m.options.length)return;
-  const correct=choice===m.answer;academyState.attempts++;if(correct){academyState.correct++;if(!academyState.completed[id])academyState.completed[id]=true;}
+  const correct=choice===m.answer;academyState.attempts++;if(correct){academyState.correct++;if(!academyState.completed[id]){academyState.completed[id]=true;if(typeof awardOnce==="function"){const reward=awardOnce("masterclass","academy-"+id,m.reward);if(reward.awarded&&typeof showToast==="function")showToast("Миссия пройдена · +"+m.reward+" XP");}}}
   academyState.feedback={correct:correct,explain:m.explain};saveAcademyState();renderSchool();
  }
 });
