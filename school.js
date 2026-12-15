@@ -305,6 +305,7 @@ function glossaryList(q){
  return items.length?items.map(g=>`<div class="gl-item"><b>${g.term}</b><p>${g.def}</p></div>`).join(""):`<div class="empty">Ничего не найдено.</div>`;
 }
 
+const renderLegacySchool=renderSchool;
 window.addEventListener("DOMContentLoaded",()=>{
  const body=$("schoolBody");if(!body)return;
  $("schoolSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(!b)return;schoolTab=b.dataset.tab;if(schoolTab==="masterclass"&&typeof Access!=="undefined")Access.refresh().finally(renderSchool);renderSchool()});
