@@ -53,6 +53,14 @@ for (const id of Object.keys(EXAMS)) {
 assert.ok(EXAMS.technical && EXAMS.risk, "Free technical-analysis and risk-management exams must exist");
 assert.ok(EXAMS.portfolio?.premium && EXAMS.strategy?.premium, "Advanced Premium exams must be marked as Premium");
 
+const academy = read("academy.js");
+assert.ok(academy.includes("ACADEMY_MISSIONS") && academy.includes("academyPaywallHTML"), "Premium Academy must include interactive missions and a paywall");
+assert.ok(academy.includes("academyUpdateLab") && academy.includes("RISK ENGINE"), "Premium Academy must include the risk simulation lab");
+assert.ok(academy.includes("ACADEMY_MISSIONS") && academy.includes("awardOnce"), "Academy mission completion must award XP through the existing progression system");
+const academyIndex = read("app/index.html");
+assert.ok(academyIndex.includes('data-tab="missions"') && academyIndex.includes('data-tab="lab"') && academyIndex.includes('src="academy.js"'), "Android app entry must expose the Academy tabs and script");
+assert.ok(read("mobile/build-web.js").includes("'academy.js'"), "Android bundle must include Academy JavaScript");
+
 const chartEngine = read("app/chart-engine-v2.js");
 assert.ok(chartEngine.includes("setType(type)") && chartEngine.includes("get bb()") && chartEngine.includes("_bollinger("), "Chart v2 must implement chart type switching and Bollinger Bands");
 assert.ok(chartEngine.includes("type === \"ha\"") && chartEngine.includes("type === \"line\""), "Chart v2 must render Heikin Ashi and line modes");

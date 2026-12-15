@@ -282,13 +282,12 @@ function historyRows(){
 function renderPortfolioStats(){
  const box=$("portfolioStats");if(!box)return;
  const st=tradeStats(),open=positions.reduce((s,p)=>s+posView(p).net,0),eq=balance+positions.reduce((s,p)=>s+posView(p).equity,0);
- box.innerHTML=`<div class="stat-grid">
-  <div class="stat"><small>Капитал</small><b>${money(eq)}</b></div>
-  <div class="stat"><small>Свободно</small><b>${money(balance)}</b></div>
-  <div class="stat"><small>Закрытый результат</small><b class="${st.totalPnl>=0?"pos":"neg"}">${st.totalPnl>=0?"+":""}${money(st.totalPnl)}</b></div>
-  <div class="stat"><small>Открытый результат</small><b class="${open>=0?"pos":"neg"}">${open>=0?"+":""}${money(open)}</b></div>
-  <div class="stat"><small>Сделок</small><b>${st.n}</b></div>
-  <div class="stat"><small>Винрейт</small><b>${st.n?st.winrate.toFixed(0)+"%":"—"}</b></div></div>`;
+ const hero=$("portfolioHero"),recent=history.slice(-12),values=[];let running=10000+closedPnl-recent.reduce((s,h)=>s+(Number(h.pnl)||0),0);
+ recent.forEach(h=>{running+=Number(h.pnl)||0;values.push(running)});
+ const min=Math.min(10000,...values),max=Math.max(10000,...values),span=Math.max(1,max-min);
+ const points=values.length?values.map((v,i)=>(8+i*(184/Math.max(1,values.length-1)))+","+ (52-((v-min)/span)*42)).join(" "):"8,31 192,31";
+ if(hero)hero.innerHTML='<section class="wallet-card"><div class="wallet-top"><span><i></i> ARVEX DEMO WALLET</span><b>USD · VIRTUAL</b></div><small>Общая стоимость портфеля</small><strong class="wallet-total">'+money(eq)+'</strong><div class="wallet-change '+(open+st.totalPnl>=0?"pos":"neg")+'">'+(open+st.totalPnl>=0?"+":"")+money(open+st.totalPnl)+' <span>общий PnL</span></div><svg class="wallet-chart" viewBox="0 0 200 60" preserveAspectRatio="none" aria-label="График результата"><polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wallet-bottom"><div><small>Доступно</small><b>'+money(balance)+'</b></div><div><small>В позициях</small><b>'+money(positions.reduce((s,p)=>s+posView(p).margin,0))+'</b></div><div><small>Открытых</small><b>'+positions.length+'</b></div></div></section>';
+ box.innerHTML='<div class="portfolio-stat-grid"><div class="stat"><small>Закрытый результат</small><b class="'+(st.totalPnl>=0?"pos":"neg")+'">'+(st.totalPnl>=0?"+":"")+money(st.totalPnl)+'</b></div><div class="stat"><small>Открытый результат</small><b class="'+(open>=0?"pos":"neg")+'">'+(open>=0?"+":"")+money(open)+'</b></div><div class="stat"><small>Сделок</small><b>'+st.n+'</b></div><div class="stat"><small>Винрейт</small><b>'+(st.n?st.winrate.toFixed(0)+"%":"—")+'</b></div></div>';
 }
 function renderPortfolio(){renderPortfolioStats();const pp=$("portfolioPositions"),hh=$("historyContent");if(pp)pp.innerHTML=positionRows();if(hh)hh.innerHTML=historyRows()}
 
@@ -320,6 +319,22 @@ const ACHIEVEMENTS=[
  {i:"🎯",t:"Автозакрытие",d:"Сработал стоп или тейк",ok:()=>history.some(h=>h.reason==="sl"||h.reason==="tp")},
  {i:"⭐",t:"Уровень 5",d:"Достичь 5 уровня",ok:()=>level>=5}
 ];
+const ACHIEVEMENT_ICON_PATHS={
+ "🚀":'<path d="M5 19c3-1 5-3 6-6 1-3 3-7 8-8 0 5-2 8-5 9-3 1-5 3-6 6M8 16l-3-3M13 11l-2-2M6 20l-2 1"/>',
+ "📈":'<path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-7"/>',
+ "💰":'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15 14h3M7 3h10"/>',
+ "🔟":'<circle cx="12" cy="12" r="9"/><path d="M9 9v6M8 9h2M13 9h2v6h-2z"/>',
+ "💥":'<path d="m13 2-2 8H5l6 4-2 8 10-12h-6l1-8z"/>',
+ "📘":'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5V22M8 7h8M8 11h7"/>',
+ "🎓":'<path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/>',
+ "✅":'<circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/>',
+ "🏅":'<circle cx="12" cy="9" r="5"/><path d="m8 13-1 8 5-3 5 3-1-8"/>',
+ "🏆":'<path d="M8 21h8M12 16v5M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/>',
+ "👑":'<path d="m3 7 5 4 4-7 4 7 5-4-2 12H5zM5 22h14"/>',
+ "🎯":'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ "⭐":'<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
+};
+function achievementIcon(key){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ACHIEVEMENT_ICON_PATHS[key]||ACHIEVEMENT_ICON_PATHS["⭐"])+'</svg>';}
 function renderProfile(){
  const box=$("profileBody");if(!box)return;
  const p=profile||{name:"Гость",username:"guest",avatar:0},st=tradeStats(),ach=ACHIEVEMENTS.filter(a=>a.ok()).length;
@@ -331,7 +346,7 @@ function renderProfile(){
   <div class="stat-grid"><div class="stat"><small>Сделок</small><b>${st.n}</b></div><div class="stat"><small>Винрейт</small><b>${st.n?st.winrate.toFixed(0)+"%":"—"}</b></div>
   <div class="stat"><small>Результат</small><b class="${closedPnl>=0?"pos":"neg"}">${closedPnl>=0?"+":""}${money(closedPnl)}</b></div><div class="stat"><small>Лучшая сделка</small><b class="${st.best>0?"pos":""}">${st.n?signed(st.best):"—"}</b></div>
   <div class="stat"><small>Уроков</small><b>${lessonsDone}/${total}</b></div><div class="stat"><small>Экзаменов сдано</small><b>${exams}/${typeof EXAMS!=="undefined"?Object.keys(EXAMS).length:2}</b></div></div>
-  <div class="card"><div class="card-title">Достижения <span class="badge">${ach}/${ACHIEVEMENTS.length}</span></div><div class="ach-grid">${ACHIEVEMENTS.map(a=>`<div class="ach ${a.ok()?"on":""}"><i>${a.i}</i><b>${a.t}</b><small>${a.d}</small></div>`).join("")}</div></div>
+  <div class="card"><div class="card-title">Достижения <span class="badge">${ach}/${ACHIEVEMENTS.length}</span></div><div class="ach-grid">${ACHIEVEMENTS.map(a=>`<div class="ach ${a.ok()?"on":""}"><i>${achievementIcon(a.i)}</i><b>${a.t}</b><small>${a.d}</small></div>`).join("")}</div></div>
   <div class="card"><div class="card-title">Настройки</div>
    <label class="lbl" for="arvexLanguage">Язык приложения</label>
    <select class="field" id="arvexLanguage"><option value="ru">Русский</option><option value="en">English</option></select>
@@ -450,7 +465,7 @@ function runSplash(done){
 
 /* ===== Язык интерфейса RU / EN ===== */
 const UI_EN={
-"Торговля":"Trading","Портфель":"Portfolio","Школа":"Academy","Инструменты":"Tools","Профиль":"Profile",
+"Торговля":"Trading","Терминал":"Terminal","Портфель":"Portfolio","Школа":"Academy","Академия":"Academy","Инструменты":"Tools","Профиль":"Profile",
 "Новая сделка":"New trade","Только виртуальные средства":"Virtual funds only","Маржа (своя сумма)":"Margin (your amount)",
 "Плечо":"Leverage","Тейк-профит, %":"Take profit, %","Стоп-лосс, %":"Stop loss, %","Доступно":"Available",
 "Размер позиции":"Position size","Ликвидация LONG":"LONG liquidation","Ликвидация SHORT":"SHORT liquidation",
