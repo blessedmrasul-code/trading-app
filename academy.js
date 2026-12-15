@@ -11,6 +11,7 @@ const ACADEMY_STORAGE_KEY="arvex_academy_progress_v1";
 let academyState={completed:{},attempts:0,correct:0,active:null,feedback:null};
 let academyRefreshPending=false;
 let academyRefreshDone=false;
+if(typeof schoolTab!=="undefined"&&schoolTab==="lessons")schoolTab="overview";
 function loadAcademyState(){
  try{
   const raw=JSON.parse(localStorage.getItem(ACADEMY_STORAGE_KEY)||"{}");
