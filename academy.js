@@ -78,6 +78,7 @@ function renderSchool(){
   if(typeof Access!=="undefined"&&typeof Cloud!=="undefined"&&Cloud.isIn()&&!academyRefreshPending&&!academyRefreshDone){academyRefreshPending=true;Access.refresh().finally(()=>{academyRefreshPending=false;academyRefreshDone=true;if(typeof activeScreen==="undefined"||activeScreen==="school")renderSchool();});}
   return;
  }
+ if(schoolTab==="masterclass"&&typeof renderLegacySchool==="function"){renderLegacySchool();return;}
  academyRenderContent();
 }
 document.addEventListener("click",e=>{if(e.target.closest('.nav [data-go="school"]'))academyRefreshDone=false;const seg=e.target.closest("#schoolSeg button[data-tab]");if(seg){academyState.active=null;academyState.feedback=null;}},true);
