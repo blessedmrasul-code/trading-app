@@ -56,6 +56,7 @@ assert.ok(EXAMS.portfolio?.premium && EXAMS.strategy?.premium, "Advanced Premium
 const academy = read("academy.js");
 assert.ok(academy.includes("ACADEMY_MISSIONS") && academy.includes("academyPaywallHTML"), "Premium Academy must include interactive missions and a paywall");
 assert.ok(academy.includes("academyUpdateLab") && academy.includes("RISK ENGINE"), "Premium Academy must include the risk simulation lab");
+assert.ok(academy.includes("ACADEMY_MISSIONS") && academy.includes("awardOnce"), "Academy mission completion must award XP through the existing progression system");
 const academyIndex = read("app/index.html");
 assert.ok(academyIndex.includes('data-tab="missions"') && academyIndex.includes('data-tab="lab"') && academyIndex.includes('src="academy.js"'), "Android app entry must expose the Academy tabs and script");
 assert.ok(read("mobile/build-web.js").includes("'academy.js'"), "Android bundle must include Academy JavaScript");
