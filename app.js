@@ -282,13 +282,12 @@ function historyRows(){
 function renderPortfolioStats(){
  const box=$("portfolioStats");if(!box)return;
  const st=tradeStats(),open=positions.reduce((s,p)=>s+posView(p).net,0),eq=balance+positions.reduce((s,p)=>s+posView(p).equity,0);
- box.innerHTML=`<div class="stat-grid">
-  <div class="stat"><small>Капитал</small><b>${money(eq)}</b></div>
-  <div class="stat"><small>Свободно</small><b>${money(balance)}</b></div>
-  <div class="stat"><small>Закрытый результат</small><b class="${st.totalPnl>=0?"pos":"neg"}">${st.totalPnl>=0?"+":""}${money(st.totalPnl)}</b></div>
-  <div class="stat"><small>Открытый результат</small><b class="${open>=0?"pos":"neg"}">${open>=0?"+":""}${money(open)}</b></div>
-  <div class="stat"><small>Сделок</small><b>${st.n}</b></div>
-  <div class="stat"><small>Винрейт</small><b>${st.n?st.winrate.toFixed(0)+"%":"—"}</b></div></div>`;
+ const hero=$("portfolioHero"),recent=history.slice(-12),values=[];let running=10000;
+ recent.forEach(h=>{running+=Number(h.pnl)||0;values.push(running)});
+ const min=Math.min(10000,...values),max=Math.max(10000,...values),span=Math.max(1,max-min);
+ const points=values.length?values.map((v,i)=>(8+i*(184/Math.max(1,values.length-1)))+","+ (52-((v-min)/span)*42)).join(" "):"8,31 192,31";
+ if(hero)hero.innerHTML='<section class="wallet-card"><div class="wallet-top"><span><i></i> ARVEX DEMO WALLET</span><b>USD · VIRTUAL</b></div><small>Общая стоимость портфеля</small><strong class="wallet-total">'+money(eq)+'</strong><div class="wallet-change '+(open+st.totalPnl>=0?"pos":"neg")+'">'+(open+st.totalPnl>=0?"+":"")+money(open+st.totalPnl)+' <span>общий PnL</span></div><svg class="wallet-chart" viewBox="0 0 200 60" preserveAspectRatio="none" aria-label="График результата"><polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wallet-bottom"><div><small>Доступно</small><b>'+money(balance)+'</b></div><div><small>В позициях</small><b>'+money(positions.reduce((s,p)=>s+posView(p).margin,0))+'</b></div><div><small>Открытых</small><b>'+positions.length+'</b></div></div></section>';
+ box.innerHTML='<div class="portfolio-stat-grid"><div class="stat"><small>Закрытый результат</small><b class="'+(st.totalPnl>=0?"pos":"neg")+'">'+(st.totalPnl>=0?"+":"")+money(st.totalPnl)+'</b></div><div class="stat"><small>Открытый результат</small><b class="'+(open>=0?"pos":"neg")+'">'+(open>=0?"+":"")+money(open)+'</b></div><div class="stat"><small>Сделок</small><b>'+st.n+'</b></div><div class="stat"><small>Винрейт</small><b>'+(st.n?st.winrate.toFixed(0)+"%":"—")+'</b></div></div>';
 }
 function renderPortfolio(){renderPortfolioStats();const pp=$("portfolioPositions"),hh=$("historyContent");if(pp)pp.innerHTML=positionRows();if(hh)hh.innerHTML=historyRows()}
 
