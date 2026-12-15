@@ -10,6 +10,7 @@ const ACADEMY_MISSIONS = [
 const ACADEMY_STORAGE_KEY="arvex_academy_progress_v1";
 let academyState={completed:{},attempts:0,correct:0,active:null,feedback:null};
 let academyRefreshPending=false;
+let academyRefreshDone=false;
 function loadAcademyState(){
  try{
   const raw=JSON.parse(localStorage.getItem(ACADEMY_STORAGE_KEY)||"{}");
@@ -73,11 +74,12 @@ function renderSchool(){
  document.querySelectorAll("#schoolSeg button").forEach(b=>b.classList.toggle("on",b.dataset.tab===schoolTab));
  if(!academyIsPremium()){
   box.innerHTML=academyPaywallHTML();
-  if(typeof Access!=="undefined"&&!academyRefreshPending){academyRefreshPending=true;Access.refresh().finally(()=>{academyRefreshPending=false;if(typeof activeScreen==="undefined"||activeScreen==="school")renderSchool();});}
+  if(typeof Access!=="undefined"&&typeof Cloud!=="undefined"&&Cloud.isIn()&&!academyRefreshPending&&!academyRefreshDone){academyRefreshPending=true;Access.refresh().finally(()=>{academyRefreshPending=false;academyRefreshDone=true;if(typeof activeScreen==="undefined"||activeScreen==="school")renderSchool();});}
   return;
  }
  academyRenderContent();
 }
+document.addEventListener("click",e=>{if(e.target.closest('.nav [data-go="school"]'))academyRefreshDone=false;const seg=e.target.closest("#schoolSeg button[data-tab]");if(seg){academyState.active=null;academyState.feedback=null;}},true);
 document.addEventListener("click",e=>{
  const tab=e.target.closest("[data-academy-tab]");
  if(tab){schoolTab=tab.dataset.academyTab;academyState.active=null;renderSchool();return;}
