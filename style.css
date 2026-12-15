@@ -365,3 +365,6 @@ body{background:radial-gradient(ellipse at 82% -10%,rgba(80,67,170,.19),transpar
 .chart-card{border-color:rgba(164,180,220,.14)}.chart-bar{padding-bottom:10px;border-bottom:1px solid var(--border)}
 .order-card .dir-btns button{border-radius:14px;min-height:54px}
 @media(min-width:980px){.main{max-width:1540px;margin:0 auto}.portfolio-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.ach i svg{width:19px;height:19px;display:block;color:#c5b7ff}
+.ach.on i svg{color:var(--cyan)}
