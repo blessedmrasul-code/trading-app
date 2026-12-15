@@ -30,9 +30,9 @@
     </header>
 
     <nav class="nav" id="nav">
-      <button class="active" data-go="trade"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg><span>Торговля</span></button>
+      <button class="active" data-go="trade"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg><span>Терминал</span></button>
       <button data-go="portfolio"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 7l2-3h12M16 13h2"/></svg><span>Портфель</span></button>
-      <button data-go="school"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5zM7 12v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4"/></svg><span>Школа</span></button>
+      <button data-go="school"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5zM7 12v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4"/></svg><span>Академия</span></button>
       <button data-go="tools"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/></svg><span>Инструменты</span></button>
       <button data-go="premium"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg><span>PRO</span></button>
       <button data-go="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Профиль</span></button>
@@ -110,16 +110,16 @@
 
       <!-- ПОРТФЕЛЬ -->
       <section class="screen" id="screen-portfolio">
-        <h2 class="screen-title">Портфель</h2>
-        <div id="portfolioStats"></div>
+        <div class="portfolio-heading"><div><span class="eyebrow">PERSONAL ACCOUNT</span><h2 class="screen-title">Мой портфель</h2><p>Демо-капитал и результаты тренировок</p></div><span class="portfolio-demo-tag">VIRTUAL USD</span></div>
+        <div id="portfolioHero"></div><div id="portfolioStats"></div>
         <div class="card"><div class="card-title">Открытые позиции</div><div id="portfolioPositions"></div></div>
         <div class="card"><div class="card-title">История сделок</div><div id="historyContent"></div></div>
       </section>
 
       <!-- ШКОЛА -->
       <section class="screen" id="screen-school">
-        <h2 class="screen-title">Школа ARVEX</h2>
-        <div class="seg" id="schoolSeg"><button data-tab="lessons" class="on">Уроки</button><button data-tab="exam">Экзамен</button><button data-tab="masterclass">Мастерская PRO</button><button data-tab="glossary">Словарь</button></div>
+        <div class="academy-heading"><span class="eyebrow">ARVEX PREMIUM</span><h2 class="screen-title">Академия</h2><p>Практика, сценарии рынка и торговая дисциплина</p></div>
+        <div class="seg academy-tabs" id="schoolSeg"><button data-tab="overview" class="on">Обзор</button><button data-tab="missions">Миссии</button><button data-tab="lab">Risk Lab</button><button data-tab="library">Библиотека</button></div>
         <div id="schoolBody"></div>
       </section>
 
