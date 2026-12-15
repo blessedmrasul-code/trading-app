@@ -282,7 +282,7 @@ function historyRows(){
 function renderPortfolioStats(){
  const box=$("portfolioStats");if(!box)return;
  const st=tradeStats(),open=positions.reduce((s,p)=>s+posView(p).net,0),eq=balance+positions.reduce((s,p)=>s+posView(p).equity,0);
- const hero=$("portfolioHero"),recent=history.slice(-12),values=[];let running=10000;
+ const hero=$("portfolioHero"),recent=history.slice(-12),values=[];let running=10000+closedPnl-recent.reduce((s,h)=>s+(Number(h.pnl)||0),0);
  recent.forEach(h=>{running+=Number(h.pnl)||0;values.push(running)});
  const min=Math.min(10000,...values),max=Math.max(10000,...values),span=Math.max(1,max-min);
  const points=values.length?values.map((v,i)=>(8+i*(184/Math.max(1,values.length-1)))+","+ (52-((v-min)/span)*42)).join(" "):"8,31 192,31";
