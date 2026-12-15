@@ -449,7 +449,7 @@ function runSplash(done){
 
 /* ===== Язык интерфейса RU / EN ===== */
 const UI_EN={
-"Торговля":"Trading","Портфель":"Portfolio","Школа":"Academy","Инструменты":"Tools","Профиль":"Profile",
+"Торговля":"Trading","Терминал":"Terminal","Портфель":"Portfolio","Школа":"Academy","Академия":"Academy","Инструменты":"Tools","Профиль":"Profile",
 "Новая сделка":"New trade","Только виртуальные средства":"Virtual funds only","Маржа (своя сумма)":"Margin (your amount)",
 "Плечо":"Leverage","Тейк-профит, %":"Take profit, %","Стоп-лосс, %":"Stop loss, %","Доступно":"Available",
 "Размер позиции":"Position size","Ликвидация LONG":"LONG liquidation","Ликвидация SHORT":"SHORT liquidation",
